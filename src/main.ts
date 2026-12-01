@@ -13,6 +13,8 @@ import { ApiExceptionFilter } from './common.js';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
+    // Behind Vercel and Render proxies: take the client IP from X-Forwarded-For (rate limiting).
+  app.getHttpAdapter().getInstance().set('trust proxy', true);
   app.setGlobalPrefix('api/v1');
   app.use(helmet());
   app.use(cookieParser());
